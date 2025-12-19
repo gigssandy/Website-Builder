@@ -37,18 +37,18 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Link href="/register">
-                  <Button size="lg" className="h-14 px-8 text-lg shadow-lg shadow-primary/25 rounded-full transition-transform hover:scale-105">
+                  <Button size="lg" className="h-14 px-8 text-lg shadow-lg shadow-primary/25 rounded-full transition-transform hover:scale-105 font-bold">
                     Get Your Second Opinion Now
                   </Button>
                 </Link>
                 <Link href="/contact">
-                  <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 transition-transform hover:scale-105">
+                  <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 transition-transform hover:scale-105 font-bold">
                     Speak to Coordinator
                   </Button>
                 </Link>
               </div>
               
-              <div className="flex items-center gap-6 pt-8 text-sm font-medium text-muted-foreground">
+              <div className="flex items-center gap-6 pt-8 text-sm font-bold text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-primary" />
                   <span>Verified Specialists</span>
@@ -92,27 +92,27 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
             <div className="space-y-2 animate-in fade-in duration-700 delay-100">
-              <h3 className="text-3xl font-bold text-primary">100+</h3>
-              <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">Verified Super-specialists</p>
+              <h3 className="text-3xl md:text-4xl font-bold text-primary animate-pulse-count">100+</h3>
+              <p className="text-sm text-muted-foreground font-bold uppercase tracking-wide">Verified Super-specialists</p>
             </div>
             <div className="space-y-2 animate-in fade-in duration-700 delay-200">
-              <h3 className="text-3xl font-bold text-primary">24/7</h3>
-              <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">Expert Access</p>
+              <h3 className="text-3xl md:text-4xl font-bold text-primary">24/7</h3>
+              <p className="text-sm text-muted-foreground font-bold uppercase tracking-wide">Expert Access</p>
             </div>
             <div className="space-y-2 animate-in fade-in duration-700 delay-300">
-              <h3 className="text-3xl font-bold text-primary">100%</h3>
-              <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">Transparent Pricing</p>
+              <h3 className="text-3xl md:text-4xl font-bold text-primary animate-pulse">100%</h3>
+              <p className="text-sm text-muted-foreground font-bold uppercase tracking-wide">Transparent Pricing</p>
             </div>
             <div className="space-y-2 animate-in fade-in duration-700 delay-400">
-              <h3 className="text-3xl font-bold text-primary">Zero</h3>
-              <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">Hidden Charges</p>
+              <h3 className="text-3xl md:text-4xl font-bold text-primary">Zero</h3>
+              <p className="text-sm text-muted-foreground font-bold uppercase tracking-wide">Hidden Charges</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Simple 4-Step Process</h2>
@@ -126,12 +126,12 @@ export default function Home() {
               { icon: Activity, title: "3. Detailed Report", desc: "Receive a comprehensive second opinion report." },
               { icon: Stethoscope, title: "4. Next Steps", desc: "Get guidance on treatment and insurance." },
             ].map((step, i) => (
-              <Card key={i} className="border-none shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <Card key={i} className="border-none shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group cursor-pointer">
                 <CardContent className="pt-6 pb-8 px-6 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
+                  <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300">
                     <step.icon className="w-8 h-8 text-primary group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="font-bold text-xl text-secondary">{step.title}</h3>
+                  <h3 className="font-bold text-xl text-secondary group-hover:text-primary transition-colors">{step.title}</h3>
                   <p className="text-muted-foreground">{step.desc}</p>
                 </CardContent>
               </Card>
@@ -149,7 +149,7 @@ export default function Home() {
               <p className="text-lg text-muted-foreground">From diagnosis verification to insurance claims, we cover your entire healthcare journey.</p>
             </div>
             <Link href="/services">
-              <Button variant="outline" className="group">
+              <Button variant="outline" className="group font-bold">
                 View All Services <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
@@ -161,15 +161,15 @@ export default function Home() {
               { title: "Hospital Guidance", icon: Building2, items: ["Cost Comparison", "Hospital Network", "Transfer Assistance", "Treatment Planning"] },
               { title: "Insurance Support", icon: ShieldCheck, items: ["Policy Selection", "Claim Support", "Rejection Dispute", "Cashless Guidance"] }
             ].map((service, i) => (
-              <div key={i} className="group p-8 rounded-2xl border border-gray-100 bg-white hover:border-primary/20 hover:shadow-lg transition-all duration-300">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+              <div key={i} className="group p-8 rounded-2xl border border-gray-100 bg-white hover:border-primary/20 hover:shadow-lg hover:bg-gradient-to-br hover:from-red-50/50 to-blue-50/30 transition-all duration-300 transform hover:-translate-y-1">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white group-hover:scale-125 transition-all duration-300">
                   <service.icon className="w-6 h-6 text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-2xl font-bold text-secondary mb-4">{service.title}</h3>
+                <h3 className="text-2xl font-bold text-secondary mb-4 group-hover:text-primary transition-colors">{service.title}</h3>
                 <ul className="space-y-3 mb-8">
                   {service.items.map((item, j) => (
-                    <li key={j} className="flex items-center gap-2 text-muted-foreground">
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+                    <li key={j} className="flex items-center gap-2 text-muted-foreground group-hover:text-secondary transition-colors">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary transition-colors"></div>
                       {item}
                     </li>
                   ))}
@@ -206,7 +206,7 @@ export default function Home() {
               </div>
 
               <div className="space-y-6">
-                <div className="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors">
+                <div className="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-all duration-300 transform hover:scale-105">
                   <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0 font-bold text-xl shadow-lg shadow-primary/30">SP</div>
                   <div>
                     <h4 className="text-xl font-bold">Dr. Satyajeet P. Pattnaik</h4>
@@ -214,7 +214,7 @@ export default function Home() {
                     <p className="text-sm text-gray-400">Ensures global standards of medical evidence for every patient.</p>
                   </div>
                 </div>
-                <div className="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-colors">
+                <div className="flex gap-4 items-start p-4 rounded-xl hover:bg-white/5 transition-all duration-300 transform hover:scale-105">
                   <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0 font-bold text-xl border border-white/20">GK</div>
                   <div>
                     <h4 className="text-xl font-bold">Mr. Ganesh Kandalkar</h4>
@@ -235,25 +235,30 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-muted/50">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-bold text-center mb-12 text-secondary">Patient Success Stories</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
              {[
-               { text: "The second opinion saved me from an unnecessary surgery. The team was incredibly supportive throughout the process.", author: "Rajesh K.", location: "Mumbai" },
-               { text: "Navigating my insurance claim was a nightmare until I found SecondOpinion24. They handled everything perfectly.", author: "Priya M.", location: "Pune" },
-               { text: "Detailed report within 24 hours. Gave us the confidence to proceed with the treatment for my father.", author: "Amit S.", location: "Delhi" }
+               { text: "The second opinion saved me from an unnecessary surgery. The team was incredibly supportive throughout the process.", author: "Rajesh K.", location: "Mumbai", initials: "RK" },
+               { text: "Navigating my insurance claim was a nightmare until I found SecondOpinion24. They handled everything perfectly.", author: "Priya M.", location: "Pune", initials: "PM" },
+               { text: "Detailed report within 24 hours. Gave us the confidence to proceed with the treatment for my father.", author: "Amit S.", location: "Delhi", initials: "AS" }
              ].map((t, i) => (
-               <Card key={i} className="bg-white border-none shadow-sm hover:shadow-md transition-shadow">
+               <Card key={i} className="bg-white border-none shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group">
                  <CardContent className="p-8">
+                   <div className="flex items-center gap-3 mb-4">
+                     <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-sm">
+                       {t.initials}
+                     </div>
+                     <div>
+                       <p className="font-bold text-secondary text-sm">{t.author}</p>
+                       <p className="text-xs text-muted-foreground">{t.location}</p>
+                     </div>
+                   </div>
                    <div className="flex gap-1 mb-4">
                      {[1,2,3,4,5].map(star => <div key={star} className="w-4 h-4 bg-yellow-400 rounded-sm"></div>)}
                    </div>
-                   <p className="text-muted-foreground mb-6 italic leading-relaxed">"{t.text}"</p>
-                   <div>
-                     <p className="font-bold text-secondary">{t.author}</p>
-                     <p className="text-xs text-muted-foreground">{t.location}</p>
-                   </div>
+                   <p className="text-muted-foreground italic leading-relaxed">"{t.text}"</p>
                  </CardContent>
                </Card>
              ))}
@@ -263,7 +268,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="py-20 bg-primary text-white text-center">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl animate-in fade-in slide-in-from-bottom-8 duration-700 view-timeline-name:--reveal">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Need Clarity on a Medical Decision?</h2>
           <p className="text-white/90 text-lg mb-8">
             Don't leave your health to chance. Get a verified second opinion from India's top specialists today.
@@ -271,7 +276,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register">
               <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-gray-100 font-bold px-8 h-12 shadow-lg">
-                Get Started Now
+                Get Your Second Opinion Now
               </Button>
             </Link>
             <Link href="/contact">

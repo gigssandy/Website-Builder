@@ -47,7 +47,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <div className="bg-muted/30 py-12">
+      <div className="bg-gradient-to-r from-blue-50 to-primary/10 py-12">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl font-heading font-bold text-secondary mb-4">Contact Us</h1>
           <p className="text-muted-foreground">We are here to help you 24/7. Reach out to us through any channel.</p>
@@ -63,8 +63,8 @@ export default function Contact() {
               <div>
                 <h2 className="text-2xl font-bold text-secondary mb-6">Get in Touch</h2>
                 <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <div className="flex items-start gap-4 group p-4 rounded-xl hover:bg-muted/30 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -74,8 +74,8 @@ export default function Contact() {
                     </div>
                   </div>
                   
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <div className="flex items-start gap-4 group p-4 rounded-xl hover:bg-muted/30 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
@@ -85,8 +85,8 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <div className="flex items-start gap-4 group p-4 rounded-xl hover:bg-muted/30 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
@@ -95,8 +95,8 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <div className="flex items-start gap-4 group p-4 rounded-xl hover:bg-muted/30 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
@@ -107,7 +107,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="bg-secondary text-white p-6 rounded-xl">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-6 rounded-2xl hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                 <div className="flex items-center gap-3 mb-2">
                   <Clock className="w-5 h-5" />
                   <h3 className="font-bold">Response Time Promise</h3>
@@ -117,19 +117,22 @@ export default function Contact() {
                 </p>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="h-64 bg-gray-100 rounded-xl overflow-hidden border relative flex items-center justify-center">
-                 <div className="absolute inset-0 bg-[url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.google.com%2Fmaps%2Fvt%2Fdata%3D8ie-F8y2_uW-1y-3y5y-5y8y-8y-8&f=1&nofb=1')] bg-cover opacity-50 grayscale"></div>
-                 <div className="relative bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
-                    <MapPin className="w-8 h-8 text-primary mb-2" />
-                    <span className="font-bold text-secondary">Visit Our Office</span>
-                    <span className="text-xs text-muted-foreground">Mumbai, India</span>
-                 </div>
+              {/* Google Maps Embed */}
+              <div className="h-80 bg-gray-200 rounded-2xl overflow-hidden shadow-lg border-4 border-primary/10 hover:shadow-xl transition-shadow">
+                <iframe
+                  title="SecondOpinion24 Location"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  allowFullScreen
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.8213699995003!2d72.8258!3d19.1136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8e8e8e8e8e9%3A0x8e8e8e8e8e8e8e!2sMumbai%2C%20India!5e0!3m2!1sen!2s!4v1234567890"
+                ></iframe>
               </div>
             </div>
 
             {/* Form */}
-            <Card className="shadow-lg border-t-4 border-t-primary">
+            <Card className="shadow-xl border-t-4 border-t-primary hover:shadow-2xl transition-shadow">
               <CardContent className="pt-8">
                 <div className="mb-6">
                   <h2 className="text-2xl font-bold text-secondary">Send us a Message</h2>
@@ -143,9 +146,9 @@ export default function Contact() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name</FormLabel>
+                          <FormLabel className="font-bold">Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} />
+                            <Input placeholder="John Doe" className="h-11 border-gray-300 focus:border-primary" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -158,9 +161,9 @@ export default function Contact() {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Phone Number</FormLabel>
+                            <FormLabel className="font-bold">Phone Number</FormLabel>
                             <FormControl>
-                              <Input placeholder="+91..." {...field} />
+                              <Input placeholder="+91..." className="h-11 border-gray-300 focus:border-primary" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -171,9 +174,9 @@ export default function Contact() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel className="font-bold">Email</FormLabel>
                             <FormControl>
-                              <Input placeholder="john@example.com" {...field} />
+                              <Input placeholder="john@example.com" className="h-11 border-gray-300 focus:border-primary" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -186,10 +189,10 @@ export default function Contact() {
                       name="concern"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Type of Concern</FormLabel>
+                          <FormLabel className="font-bold">Type of Concern</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <SelectTrigger>
+                              <SelectTrigger className="h-11 border-gray-300">
                                 <SelectValue placeholder="Select a category" />
                               </SelectTrigger>
                             </FormControl>
@@ -211,9 +214,9 @@ export default function Contact() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Message (Optional)</FormLabel>
+                          <FormLabel className="font-bold">Message (Optional)</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="Briefly describe your medical issue..." className="min-h-[100px]" {...field} />
+                            <Textarea placeholder="Briefly describe your medical issue..." className="min-h-[100px] border-gray-300 focus:border-primary" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -224,7 +227,7 @@ export default function Contact() {
                       control={form.control}
                       name="terms"
                       render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-blue-50">
                           <FormControl>
                             <Checkbox
                               checked={field.value}
@@ -232,7 +235,7 @@ export default function Contact() {
                             />
                           </FormControl>
                           <div className="space-y-1 leading-none">
-                            <FormLabel>
+                            <FormLabel className="font-normal text-xs">
                               I agree to the privacy policy and terms of service.
                             </FormLabel>
                           </div>
@@ -240,7 +243,7 @@ export default function Contact() {
                       )}
                     />
 
-                    <Button type="submit" className="w-full h-12 text-lg font-bold">Submit Request</Button>
+                    <Button type="submit" className="w-full h-12 text-lg font-bold bg-primary hover:bg-red-600 shadow-lg shadow-primary/30">Submit Request</Button>
                   </form>
                 </Form>
               </CardContent>

@@ -29,8 +29,8 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center gap-2">
-              <span className="font-heading text-2xl md:text-3xl font-extrabold text-primary tracking-tight">
-                SecondOpinion<span className="text-secondary">24</span>
+              <span className="font-heading md:text-3xl font-extrabold text-secondary tracking-tight">
+                SecondOpinion<span className="text-primary text-4xl md:text-5xl font-black">24</span>
               </span>
             </a>
           </Link>
@@ -40,10 +40,10 @@ export function Navbar() {
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
                 <a
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                  className={`text-base font-bold transition-colors hover:text-primary ${
                     location === item.href
-                      ? "text-primary font-bold"
-                      : "text-gray-600"
+                      ? "text-primary font-extrabold"
+                      : "text-gray-700"
                   }`}
                 >
                   {item.name}
@@ -55,13 +55,13 @@ export function Navbar() {
           {/* Actions */}
           <div className="hidden md:flex items-center gap-4">
             <Link href="/login">
-              <Button variant="ghost" size="sm" className="font-medium">
+              <Button variant="ghost" size="sm" className="font-bold text-base">
                 Log In
               </Button>
             </Link>
             <Link href="/register">
-              <Button size="sm" className="font-bold">
-                Get Started
+              <Button size="sm" className="font-bold text-base h-10 px-6">
+                Get Your Second Opinion
               </Button>
             </Link>
           </div>
